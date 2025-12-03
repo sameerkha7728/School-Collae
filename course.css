@@ -1,0 +1,110 @@
+  body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background: #fefefe;
+  color: #222;
+  line-height: 1.6;
+}
+
+/* Header */
+.site-header {
+  background: #2c3e50;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.site-header .logo { font-weight: bold; font-size: 1.2em; }
+.site-header nav a {
+  color: white;
+  margin-left: 15px;
+  text-decoration: none;
+}
+.site-header nav a.active,
+.site-header nav a:hover {
+  color: #f39c12;
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('school.jpg') center/cover no-repeat;
+  color: white;
+  padding: 80px 20px;
+  text-align: center;
+}
+.hero h1 { font-size: 2.5em; }
+
+/* Sections */
+.courses-section {
+  padding: 50px 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+.courses-section.alt { background: #f4f4f4; }
+.courses-section h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #2c3e50;
+}
+
+/* Course Grid */
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+.course-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease;
+}
+.course-card:hover { transform: translateY(-5px); }
+
+/* Activities */
+.activity-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+  gap: 15px;
+}
+.activity-card {
+  background: #3498db;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  border-radius: 10px;
+  font-weight: bold;
+  transition: background 0.3s;
+}
+.activity-card:hover { background: #2980b9; }
+
+/* CTA */
+.cta {
+  text-align: center;
+  padding: 60px 20px;
+  background: #2c3e50;
+  color: white;
+}
+.cta .btn {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 12px 25px;
+  background: #f39c12;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+}
+.cta .btn:hover { background: #d35400; }
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 15px;
+  background: #222;
+  color: #aaa;
+}

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>School Admission Quiz | 50 Questions</title>
+  <meta name="description" content="School Admission Quiz — 50 MCQs with timer, palette, review & printable results." />
+   <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="quiz.css" /> 
+ 
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">🎓</div>
+      <div>
+        <h1>School Admission Quiz</h1>
+        <p class="sub">50 MCQs • Math • Reasoning • English • GK • Science</p>
+      </div>
+    </div>
+
+    <div class="status">
+      <div class="timer" aria-live="polite" aria-atomic="true">
+        <strong>Time:</strong> <span id="timeLeft">--:--</span>
+      </div>
+      <div class="progress-wrap" aria-label="Quiz progress">
+        <div class="progress-bar" id="progressBar" style="width:0%"></div>
+      </div>
+      <div class="progress-text">
+        <span id="answeredCount">0</span>/<span id="totalCount">50</span> answered
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Start Screen -->
+    <section id="startScreen" class="card">
+      <h2>Candidate Details</h2>
+      <div class="grid">
+        <label class="field">
+          <span>Full Name</span>
+          <input id="candName" type="text" placeholder="e.g., Sameer Khan" autocomplete="name" />
+        </label>
+        <label class="field">
+          <span>Class/Grade</span>
+          <select id="candClass">
+            <option value="6">Class 6</option>
+            <option value="7">Class 7</option>
+            <option value="8" selected>Class 8</option>
+            <option value="9">Class 9</option>
+            <option value="10">Class 10</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Optional: Start Section</span>
+          <select id="startCategory">
+            <option value="">All / Default</option>
+            <option>Math</option>
+            <option>Reasoning</option>
+            <option>English</option>
+            <option>GK</option>
+            <option>Science</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Difficulty (optional)</span>
+          <select id="difficultyFilter">
+            <option value="">All</option>
+            <option>Easy</option>
+            <option>Medium</option>
+            <option>Hard</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="actions">
+        <button id="startBtn" class="btn primary">Start Quiz</button>
+        <button id="resetBtn" class="btn ghost">Reset (Clear Saved)</button>
+      </div>
+
+      <div class="note">
+        <p>⏱ Default time: <strong>30 minutes</strong>. Pass threshold: <strong>60%</strong>. Your progress auto-saves.</p>
+      </div>
+    </section>
+
+    <!-- Quiz Screen -->
+    <section id="quizScreen" class="layout hidden" aria-live="polite">
+      <!-- Palette (side on large, bottom on mobile) -->
+      <aside class="palette card" aria-label="Question palette">
+        <div class="palette-header">
+          <h3>Questions</h3>
+          <div class="legend">
+            <span class="dot current"></span>Current
+            <span class="dot answered"></span>Answered
+            <span class="dot flagged"></span>Flagged
+            <span class="dot unvisited"></span>Unvisited
+          </div>
+        </div>
+        <div id="paletteGrid" class="palette-grid" role="list"></div>
+      </aside>
+
+      <!-- Main question card -->
+      <section class="card qcard">
+        <div id="loader" class="skeleton hidden" aria-hidden="true">
+          <div class="sk-line"></div>
+          <div class="sk-line"></div>
+          <div class="sk-line short"></div>
+        </div>
+
+        <div id="qWrap" class="qwrap">
+          <div class="qhead">
+            <div>
+              <span class="badge" id="qCategory">Category</span>
+              <span class="badge tone" id="qDifficulty">Difficulty</span>
+            </div>
+            <div class="qindex"><span id="qNumber">1</span>/ <span id="qTotal">50</span></div>
+          </div>
+
+          <h2 id="qText" class="qtext">Question text appears here…</h2>
+
+          <form id="optionsForm" class="options" role="radiogroup" aria-label="Options">
+            <!-- options injected -->
+          </form>
+
+          <div class="qactions">
+            <label class="check">
+              <input type="checkbox" id="flagCheck" />
+              <span>Mark for review</span>
+            </label>
+
+            <div class="nav">
+              <button id="prevBtn" class="btn" type="button" aria-label="Previous question">⟨ Prev</button>
+              <button id="nextBtn" class="btn" type="button" aria-label="Next question">Next ⟩</button>
+              <button id="submitBtn" class="btn danger" type="button">Submit</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- Summary / Result -->
+    <section id="summaryScreen" class="card hidden">
+      <h2>Result Summary</h2>
+      <div id="summaryMeta" class="meta"></div>
+      <div id="summaryStats" class="stats"></div>
+      <div class="actions">
+        <button id="reviewBtn" class="btn">Review Answers</button>
+        <button id="printBtn" class="btn">Print / Download PDF</button>
+        <button id="retakeBtn" class="btn ghost">Retake (Reset)</button>
+      </div>
+      <div id="breakdownWrap"></div>
+    </section>
+
+    <!-- Detailed Review -->
+    <section id="reviewScreen" class="card hidden">
+      <div class="review-header">
+        <h2>Detailed Review</h2>
+        <button id="backToSummaryBtn" class="btn ghost">← Back to Summary</button>
+      </div>
+      <div id="reviewList" class="review-list">
+        <!-- items injected -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p><strong>Instructions:</strong> Choose one option per question. Use the palette to jump. You can flag items to revisit. Submission auto-triggers when time ends.</p>
+    <p>Need help? Contact: <a href="#" onclick="return false;">admissions@example.com</a></p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+</body>
+</html>
